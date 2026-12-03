@@ -111,7 +111,7 @@ function setPerson(event) {
 function setSupervisor() {
     const field = document.getElementById("event_uuid");
     const selected = field.options[field.selectedIndex];
-    document.getElementById("supervisor").value = selected.getAttribute("data-supervisor");
+    document.getElementById("supervisor").value = (selected.getAttribute("data-supervisor") || "").replaceAll("\n", ", ");
 }
 
 /**

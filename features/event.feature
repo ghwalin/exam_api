@@ -11,6 +11,11 @@ Feature: Event listing
     Then the response status code should be 200
     And the JSON response should have "status" equal to "open"
 
+  Scenario: An event lists all its supervisors in order
+    When I send a "GET" request to "/event/11111111-1111-1111-1111-111111111111"
+    Then the response status code should be 200
+    And the JSON response field "supervisors" should be the list "maria.teacher@example.test, second.supervisor@example.test"
+
   Scenario: Retrieve an event that does not exist
     When I send a "GET" request to "/event/00000000-0000-0000-0000-000000000000"
     Then the response status code should be 404

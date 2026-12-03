@@ -71,6 +71,17 @@ def test_get_an_existing_event(client, auth_header):
     assert response.get_json(force=True)['status'] == 'open'
 
 
+def test_get_event_returns_all_supervisors(client, auth_header):
+    response = client.get(
+        f'/event/{EXISTING_EVENT_UUID}',
+        headers=auth_header('t.teacher@example.test', 'teacher'),
+    )
+    assert response.get_json(force=True)['supervisors'] == [
+        't.teacher@example.test',
+        'second.supervisor@example.test',
+    ]
+
+
 def test_people_list_requires_a_teacher(client, auth_header):
     response = client.get(
         '/people/sam/student',

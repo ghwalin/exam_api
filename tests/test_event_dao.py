@@ -17,6 +17,14 @@ def test_read_event_returns_an_existing_event(app_ctx):
     assert event.rooms == ['H100']
 
 
+def test_read_event_returns_all_supervisors_in_order(app_ctx):
+    event = EventDAO().read_event(EXISTING_UUID)
+    assert event.supervisors == [
+        't.teacher@example.test',
+        'second.supervisor@example.test',
+    ]
+
+
 def test_read_event_returns_none_for_an_unknown_uuid(app_ctx):
     assert EventDAO().read_event('does-not-exist') is None
 

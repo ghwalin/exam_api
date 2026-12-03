@@ -91,6 +91,14 @@ def step_json_array_length(context, count):
     assert len(data) == count, f'expected {count} items, got {len(data)}: {data!r}'
 
 
+@then('the JSON response field "{field}" should be the list "{values}"')
+def step_json_field_is_list(context, field, values):
+    data = context.response.get_json(force=True)
+    actual = data.get(field) if isinstance(data, dict) else None
+    expected = [v.strip() for v in values.split(',')]
+    assert actual == expected, f'field "{field}" was {actual!r}, expected {expected!r}'
+
+
 @then('the response body should contain "{text}"')
 def step_body_contains(context, text):
     body = context.response.get_data(as_text=True)
