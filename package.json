@@ -1,0 +1,17 @@
+{
+  "name": "exam_api_frontend_tests",
+  "private": true,
+  "description": "JavaScript tests for the static frontend (static/). Run with: npm test",
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/tests/js"],
+    "testMatch": ["**/*.test.js"]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jsdom": "^24.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+# Extra dependencies for the test suites under features/ (Behave) and
+# tests/ (pytest). Install alongside the app's own requirements.txt:
+#   pip install -r requirements.txt -r requirements-test.txt
+behave>=1.2.6
+pytest>=8.0.0
+pytest-cov>=5.0.0
+#
+# Frontend (static/js) tests use Jest + jsdom, see package.json:
+#   npm install && npm test

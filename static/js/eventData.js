@@ -42,7 +42,7 @@ function setEventList(data, elementIds) {
                 option.setAttribute("data-supervisor", examEvent.supervisors.join("\n"));
                 option.setAttribute("data-eventStatus", examEvent.status);
                 examEvent.supervisors.forEach(supervisor => {
-                    if (supervisor === user) locked = "false";
+                    if (user && supervisor.toLowerCase() === user.toLowerCase()) locked = "false";
                 });
             } else {
                 option.text = "--------";
